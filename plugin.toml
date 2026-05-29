@@ -1,0 +1,80 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-snyk-issues"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Snyk issues subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-snyk-issues"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "snyk.issue/list",
+  "snyk.issue/get",
+  "snyk.issue/schema",
+  "health/check",
+]
+subject_kinds = ["snyk.issue"]
+
+[[env]]
+key = "SNYK_TOKEN"
+description = "Snyk API token."
+required = true
+sensitive = true
+
+[[env]]
+key = "SNYK_ORG_ID"
+description = "Snyk organization ID."
+required = true
+
+[[env]]
+key = "SNYK_API_URL"
+description = "Optional Snyk API base URL. Defaults to https://api.snyk.io."
+required = false
+
+[[env]]
+key = "SNYK_API_VERSION"
+description = "Optional Snyk REST API version. Defaults to 2025-11-05."
+required = false
+
+[[env]]
+key = "SNYK_SCAN_ITEM_ID"
+description = "Optional scan item ID filter."
+required = false
+
+[[env]]
+key = "SNYK_SCAN_ITEM_TYPE"
+description = "Optional scan item type filter, for example project or environment."
+required = false
+
+[[env]]
+key = "SNYK_ISSUE_TYPE"
+description = "Optional Snyk issue type filter."
+required = false
+
+[[env]]
+key = "SNYK_SEVERITY"
+description = "Optional effective severity filter."
+required = false
+
+[[env]]
+key = "SNYK_STATUS"
+description = "Optional Snyk issue status filter."
+required = false
+
+[[env]]
+key = "SNYK_IGNORED"
+description = "Optional ignored filter, true or false."
+required = false
+
+[[env]]
+key = "SNYK_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
